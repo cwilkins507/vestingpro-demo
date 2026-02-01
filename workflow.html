@@ -1,0 +1,1722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VestingPro Workflow | Title Research SOP</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0f0d;
+            --bg-card: #111916;
+            --bg-card-hover: #162019;
+            --forest: #1a3a2f;
+            --forest-light: #2a5a48;
+            --cream: #f5f2eb;
+            --cream-muted: rgba(245, 242, 235, 0.7);
+            --cream-faint: rgba(245, 242, 235, 0.4);
+            --copper: #c17f59;
+            --copper-glow: rgba(193, 127, 89, 0.3);
+            --copper-bright: #e09a6e;
+            --green-glow: rgba(42, 90, 72, 0.4);
+            --green-accent: #4ecb8d;
+            --text-primary: #f0ede6;
+            --text-secondary: rgba(240, 237, 230, 0.6);
+            --text-muted: rgba(240, 237, 230, 0.35);
+            --border: rgba(245, 242, 235, 0.08);
+            --border-hover: rgba(245, 242, 235, 0.15);
+            --red: #e05c5c;
+            --yellow: #d4a843;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* Layout */
+        .app-container {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: var(--bg-card);
+            padding: 1.5rem;
+            color: var(--cream);
+            border-right: 1px solid var(--border);
+            position: relative;
+        }
+
+        .back-to-site {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-bottom: 1rem;
+            transition: color 0.2s ease;
+        }
+
+        .back-to-site:hover {
+            color: var(--copper-bright);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .logo-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .logo-sub {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            font-weight: 400;
+        }
+
+        /* Workflow Steps */
+        .workflow-steps {
+            list-style: none;
+        }
+
+        .workflow-step {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            margin-bottom: 0.25rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .workflow-step:hover {
+            background: rgba(255,255,255,0.05);
+            color: var(--cream);
+        }
+
+        .workflow-step.active {
+            background: rgba(193, 127, 89, 0.1);
+            color: var(--cream);
+            border: 1px solid rgba(193, 127, 89, 0.2);
+        }
+
+        .workflow-step.completed {
+            color: var(--text-secondary);
+        }
+
+        .step-indicator {
+            width: 30px;
+            height: 30px;
+            border-radius: 10px;
+            border: 1px solid var(--border-hover);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 600;
+            flex-shrink: 0;
+            background: rgba(255,255,255,0.03);
+            transition: all 0.25s ease;
+        }
+
+        .workflow-step.active .step-indicator {
+            background: linear-gradient(135deg, var(--copper) 0%, var(--forest-light) 100%);
+            border-color: transparent;
+            color: white;
+        }
+
+        .workflow-step.completed .step-indicator {
+            background: rgba(78, 203, 141, 0.15);
+            border-color: rgba(78, 203, 141, 0.3);
+            color: var(--green-accent);
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 2rem 2.5rem;
+            overflow-y: auto;
+            background: var(--bg-dark);
+        }
+
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .content-header h1 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: var(--cream);
+            letter-spacing: -0.02em;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 1.75rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border);
+            transition: border-color 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: var(--border-hover);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .card-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--cream);
+        }
+
+        /* Forms */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .form-grid.three-col {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            margin-bottom: 0.4rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.7rem 0.875rem;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 0.9375rem;
+            font-family: 'Inter', sans-serif;
+            color: var(--cream);
+            transition: all 0.2s ease;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: var(--text-muted);
+        }
+
+        .form-group select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%23666' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 0.875rem center;
+            padding-right: 2.5rem;
+        }
+
+        .form-group select option {
+            background: var(--bg-card);
+            color: var(--cream);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--copper);
+            box-shadow: 0 0 0 3px var(--copper-glow);
+        }
+
+        .form-group textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 0.625rem 1.25rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-primary {
+            background: var(--copper);
+            color: white;
+            box-shadow: 0 4px 20px var(--copper-glow);
+        }
+
+        .btn-primary:hover {
+            background: var(--copper-bright);
+            transform: translateY(-1px);
+            box-shadow: 0 8px 30px var(--copper-glow);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--cream);
+            border: 1px solid var(--border-hover);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.05);
+            border-color: rgba(245, 242, 235, 0.25);
+        }
+
+        .btn-copper {
+            background: var(--copper);
+            color: white;
+            box-shadow: 0 4px 20px var(--copper-glow);
+        }
+
+        .btn-copper:hover {
+            background: var(--copper-bright);
+            transform: translateY(-1px);
+        }
+
+        .btn-sm {
+            padding: 0.375rem 0.75rem;
+            font-size: 0.8rem;
+        }
+
+        .btn-danger {
+            background: rgba(224, 92, 92, 0.15);
+            color: var(--red);
+            border: 1px solid rgba(224, 92, 92, 0.2);
+        }
+
+        .btn-danger:hover {
+            background: rgba(224, 92, 92, 0.25);
+        }
+
+        /* Tables */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.875rem;
+        }
+
+        .data-table th {
+            text-align: left;
+            padding: 0.75rem;
+            border-bottom: 1px solid var(--border);
+            font-weight: 600;
+            font-size: 0.6875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--copper);
+        }
+
+        .data-table td {
+            padding: 0.75rem;
+            border-bottom: 1px solid rgba(245, 242, 235, 0.04);
+            vertical-align: top;
+            color: var(--text-secondary);
+        }
+
+        .data-table tr:hover {
+            background: rgba(255,255,255,0.02);
+        }
+
+        /* Status Badges */
+        .badge {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 6px;
+            font-size: 0.6875rem;
+            font-weight: 600;
+        }
+
+        .badge-pending {
+            background: rgba(212, 168, 67, 0.15);
+            color: var(--yellow);
+        }
+
+        .badge-complete {
+            background: rgba(78, 203, 141, 0.15);
+            color: var(--green-accent);
+        }
+
+        .badge-review {
+            background: rgba(193, 127, 89, 0.15);
+            color: var(--copper-bright);
+        }
+
+        .badge-warning {
+            background: rgba(212, 168, 67, 0.15);
+            color: var(--yellow);
+        }
+
+        /* Checklist */
+        .checklist {
+            list-style: none;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 0.875rem 0;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+
+        .checklist-item:last-child {
+            border-bottom: none;
+        }
+
+        .checklist-checkbox {
+            width: 22px;
+            height: 22px;
+            border: 1px solid var(--border-hover);
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 1px;
+            transition: all 0.25s ease;
+            background: rgba(255,255,255,0.03);
+            font-size: 0.75rem;
+        }
+
+        .checklist-checkbox:hover {
+            border-color: var(--copper);
+        }
+
+        .checklist-checkbox.checked {
+            background: rgba(78, 203, 141, 0.15);
+            border-color: rgba(78, 203, 141, 0.3);
+            color: var(--green-accent);
+        }
+
+        .checklist-text {
+            flex: 1;
+            font-size: 0.9375rem;
+        }
+
+        .checklist-text.checked {
+            color: var(--text-muted);
+            text-decoration: line-through;
+        }
+
+        /* Progress */
+        .progress-bar {
+            height: 6px;
+            background: rgba(255,255,255,0.06);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--copper), var(--copper-bright));
+            border-radius: 3px;
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-muted);
+        }
+
+        .empty-state-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.3;
+        }
+
+        /* Hidden */
+        .hidden {
+            display: none !important;
+        }
+
+        /* Alerts */
+        .alert {
+            padding: 1rem 1.25rem;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            border: 1px solid;
+        }
+
+        .alert-warning {
+            background: rgba(212, 168, 67, 0.08);
+            border-color: rgba(212, 168, 67, 0.2);
+            color: var(--text-secondary);
+        }
+
+        .alert-success {
+            background: rgba(78, 203, 141, 0.08);
+            border-color: rgba(78, 203, 141, 0.2);
+            color: var(--text-secondary);
+        }
+
+        .alert-success strong {
+            color: var(--green-accent);
+        }
+
+        .alert-info {
+            background: rgba(193, 127, 89, 0.08);
+            border-color: rgba(193, 127, 89, 0.2);
+            color: var(--text-secondary);
+        }
+
+        .alert-info strong {
+            color: var(--copper-bright);
+        }
+
+        /* Summary Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid var(--border);
+            transition: border-color 0.3s ease;
+        }
+
+        .stat-card:hover {
+            border-color: var(--border-hover);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--copper-bright);
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+
+        .stat-label {
+            font-size: 0.6875rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-top: 0.25rem;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--cream);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: color 0.2s;
+        }
+
+        .modal-close:hover {
+            color: var(--cream);
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .modal-footer {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.75rem;
+        }
+
+        /* Dedupe Alert */
+        .dedupe-alert {
+            background: rgba(78, 203, 141, 0.08);
+            border: 1px solid rgba(78, 203, 141, 0.25);
+            border-radius: 12px;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .dedupe-alert-title {
+            font-weight: 600;
+            color: var(--green-accent);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Notes */
+        .note-item {
+            background: rgba(212, 168, 67, 0.08);
+            border-left: 3px solid rgba(212, 168, 67, 0.4);
+            border-radius: 0 8px 8px 0;
+            padding: 0.75rem 1rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* Inline input styling for table cells */
+        .data-table input,
+        .data-table select {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--cream);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.8125rem;
+            padding: 0.375rem 0.5rem;
+        }
+
+        .data-table input:focus,
+        .data-table select:focus {
+            outline: none;
+            border-color: var(--copper);
+        }
+
+        .data-table select option {
+            background: var(--bg-card);
+            color: var(--cream);
+        }
+
+        /* Print styles */
+        @media print {
+            .sidebar, .header-actions, .btn {
+                display: none !important;
+            }
+            .app-container {
+                display: block;
+            }
+            .main-content {
+                padding: 0;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .app-container {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                display: none;
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <a href="index.html" class="back-to-site">&larr; Back to VestingPro</a>
+            <div class="logo">
+                <div class="logo-icon"><img src="vesting-pro-mascot.png" alt=""></div>
+                VestingPro
+            </div>
+            <div class="logo-sub">Title Research Workflow</div>
+            
+            <ul class="workflow-steps" id="workflowSteps">
+                <li class="workflow-step active" data-step="1">
+                    <span class="step-indicator">1</span>
+                    <span>Parcel Intake</span>
+                </li>
+                <li class="workflow-step" data-step="2">
+                    <span class="step-indicator">2</span>
+                    <span>County Resources</span>
+                </li>
+                <li class="workflow-step" data-step="3">
+                    <span class="step-indicator">3</span>
+                    <span>Chain of Title</span>
+                </li>
+                <li class="workflow-step" data-step="4">
+                    <span class="step-indicator">4</span>
+                    <span>Ownership Analysis</span>
+                </li>
+                <li class="workflow-step" data-step="5">
+                    <span class="step-indicator">5</span>
+                    <span>QA/QC Review</span>
+                </li>
+                <li class="workflow-step" data-step="6">
+                    <span class="step-indicator">6</span>
+                    <span>Deliverables</span>
+                </li>
+            </ul>
+            
+            <div style="position: absolute; bottom: 1.5rem; left: 1.5rem; right: 1.5rem;">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="overallProgress" style="width: 0%"></div>
+                </div>
+                <div class="progress-text"><span id="progressPercent">0</span>% Complete</div>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Step 1: Parcel Intake -->
+            <div id="step1" class="step-content">
+                <div class="content-header">
+                    <h1>Parcel Intake</h1>
+                    <div class="header-actions">
+                        <button class="btn btn-secondary" onclick="loadSampleData()">Load Sample Data</button>
+                        <button class="btn btn-primary" onclick="nextStep()">Next: County Resources →</button>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Parcel Information</span>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Parcel ID / APN</label>
+                            <input type="text" id="parcelId" placeholder="e.g., R0709586">
+                        </div>
+                        <div class="form-group">
+                            <label>County</label>
+                            <input type="text" id="county" placeholder="e.g., Weld">
+                        </div>
+                        <div class="form-group">
+                            <label>State</label>
+                            <select id="state">
+                                <option value="">Select State</option>
+                                <option value="CO">Colorado</option>
+                                <option value="TX">Texas</option>
+                                <option value="OK">Oklahoma</option>
+                                <option value="NM">New Mexico</option>
+                                <option value="WY">Wyoming</option>
+                                <option value="ND">North Dakota</option>
+                                <option value="MT">Montana</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Project Name</label>
+                            <input type="text" id="projectName" placeholder="e.g., Sunflower Solar">
+                        </div>
+                        <div class="form-group full-width">
+                            <label>Legal Description</label>
+                            <textarea id="legalDescription" placeholder="e.g., Township 7N, Range 67W, Section 1: All"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Township</label>
+                            <input type="text" id="township" placeholder="e.g., 7N">
+                        </div>
+                        <div class="form-group">
+                            <label>Range</label>
+                            <input type="text" id="range" placeholder="e.g., 67W">
+                        </div>
+                        <div class="form-group">
+                            <label>Section</label>
+                            <input type="text" id="section" placeholder="e.g., 1">
+                        </div>
+                        <div class="form-group">
+                            <label>Gross Acreage</label>
+                            <input type="number" id="grossAcreage" placeholder="e.g., 640">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Research Scope</span>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Research Type</label>
+                            <select id="researchType">
+                                <option value="vesting">Vesting Title (30-year lookback)</option>
+                                <option value="limited">Limited Surface (Marketable Title)</option>
+                                <option value="full">Full Patent-to-Present</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Estate Type</label>
+                            <select id="estateType">
+                                <option value="surface">Surface Only</option>
+                                <option value="mineral">Mineral Only</option>
+                                <option value="both">Surface & Mineral</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Step 2: County Resources -->
+            <div id="step2" class="step-content hidden">
+                <div class="content-header">
+                    <h1>County Resources</h1>
+                    <div class="header-actions">
+                        <button class="btn btn-secondary" onclick="prevStep()">← Back</button>
+                        <button class="btn btn-primary" onclick="nextStep()">Next: Chain of Title →</button>
+                    </div>
+                </div>
+                
+                <div class="alert alert-info">
+                    <span>ℹ️</span>
+                    <div>
+                        <strong>SOP Requirement:</strong> Obtain GIS Map and Property Card from county resources. 
+                        Verify assessed acreage matches conveyed acreage.
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">GIS / Tax Information</span>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>GIS Map Obtained</label>
+                            <select id="gisObtained">
+                                <option value="">Select</option>
+                                <option value="yes">Yes</option>
+                                <option value="no">No - Not Available</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Property Card Obtained</label>
+                            <select id="propCardObtained">
+                                <option value="">Select</option>
+                                <option value="yes">Yes</option>
+                                <option value="no">No - Not Available</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Assessed Acreage</label>
+                            <input type="number" id="assessedAcreage" placeholder="Per tax card">
+                        </div>
+                        <div class="form-group">
+                            <label>Assessed Value</label>
+                            <input type="text" id="assessedValue" placeholder="e.g., $125,000">
+                        </div>
+                        <div class="form-group full-width">
+                            <label>Current Tax Owner (per Tax Card)</label>
+                            <input type="text" id="taxOwner" placeholder="Name as shown on tax records">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">5-Year Tax History</span>
+                        <button class="btn btn-sm btn-secondary" onclick="addTaxYear()">+ Add Year</button>
+                    </div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Year</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="taxHistoryTable">
+                            <tr>
+                                <td><input type="text" value="2025" style="width: 80px"></td>
+                                <td><input type="text" placeholder="$0.00" style="width: 100px"></td>
+                                <td>
+                                    <select style="width: 120px">
+                                        <option value="paid">Paid</option>
+                                        <option value="delinquent">Delinquent</option>
+                                        <option value="pending">Pending</option>
+                                    </select>
+                                </td>
+                                <td><button class="btn btn-sm btn-danger" onclick="this.closest('tr').remove()">×</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Acreage Reconciliation</span>
+                    </div>
+                    <div id="acreageCheck">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Step 3: Chain of Title -->
+            <div id="step3" class="step-content hidden">
+                <div class="content-header">
+                    <h1>Chain of Title (Runsheet)</h1>
+                    <div class="header-actions">
+                        <button class="btn btn-secondary" onclick="prevStep()">← Back</button>
+                        <button class="btn btn-copper" onclick="showInstrumentModal()">+ Add Instrument</button>
+                        <button class="btn btn-primary" onclick="nextStep()">Next: Ownership →</button>
+                    </div>
+                </div>
+                
+                <div id="dedupeAlert" class="dedupe-alert hidden">
+                    <div class="dedupe-alert-title">
+                        <span>✓</span> Duplicate Detected - Research Saved!
+                    </div>
+                    <div id="dedupeMessage"></div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Instruments</span>
+                        <span class="badge badge-pending" id="instrumentCount">0 instruments</span>
+                    </div>
+                    <div id="instrumentsEmpty" class="empty-state">
+                        <div class="empty-state-icon">📄</div>
+                        <p>No instruments added yet.</p>
+                        <p style="font-size: 0.9rem; margin-top: 0.5rem;">Start with the vesting deed and work backwards.</p>
+                    </div>
+                    <table class="data-table hidden" id="instrumentsTable">
+                        <thead>
+                            <tr>
+                                <th>Rec #</th>
+                                <th>Type</th>
+                                <th>Date</th>
+                                <th>Grantor</th>
+                                <th>Grantee</th>
+                                <th>Interest</th>
+                                <th>Notes</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="instrumentsTableBody">
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Abstractor Notes</span>
+                        <button class="btn btn-sm btn-secondary" onclick="addNote()">+ Add Note</button>
+                    </div>
+                    <div id="notesContainer">
+                        <div class="empty-state" style="padding: 1.5rem;">
+                            <p style="font-size: 0.9rem; color: var(--gray);">No notes yet. Add notes for gaps, document quality issues, or special situations.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Step 4: Ownership Analysis -->
+            <div id="step4" class="step-content hidden">
+                <div class="content-header">
+                    <h1>Ownership Analysis</h1>
+                    <div class="header-actions">
+                        <button class="btn btn-secondary" onclick="prevStep()">← Back</button>
+                        <button class="btn btn-copper" onclick="calculateOwnership()">Recalculate</button>
+                        <button class="btn btn-primary" onclick="nextStep()">Next: QA/QC →</button>
+                    </div>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalOwners">0</div>
+                        <div class="stat-label">Total Owners</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="surfaceOwners">0</div>
+                        <div class="stat-label">Surface Owners</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="mineralOwners">0</div>
+                        <div class="stat-label">Mineral Owners</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalAcres">0</div>
+                        <div class="stat-label">Net Acres</div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Current Surface Ownership</span>
+                    </div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Owner</th>
+                                <th>Interest %</th>
+                                <th>Net Acres</th>
+                                <th>Vesting Instrument</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="surfaceOwnershipTable">
+                            <tr>
+                                <td colspan="5" class="empty-state" style="padding: 2rem;">
+                                    Add instruments in Chain of Title to calculate ownership
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Mineral Severances</span>
+                    </div>
+                    <div id="mineralSeverances">
+                        <div class="alert alert-info">
+                            <span>ℹ️</span>
+                            <div>No mineral severances detected in the chain of title.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Step 5: QA/QC Review -->
+            <div id="step5" class="step-content hidden">
+                <div class="content-header">
+                    <h1>QA/QC Review</h1>
+                    <div class="header-actions">
+                        <button class="btn btn-secondary" onclick="prevStep()">← Back</button>
+                        <button class="btn btn-primary" onclick="nextStep()">Next: Deliverables →</button>
+                    </div>
+                </div>
+                
+                <div class="stats-grid" style="grid-template-columns: repeat(2, 1fr);">
+                    <div class="stat-card">
+                        <div class="stat-value" id="qaComplete">0</div>
+                        <div class="stat-label">Items Complete</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="qaTotal">10</div>
+                        <div class="stat-label">Total Items</div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">QA/QC Checklist</span>
+                        <span class="badge badge-pending" id="qaBadge">Pending</span>
+                    </div>
+                    <ul class="checklist" id="qaChecklist">
+                        <li class="checklist-item">
+                            <div class="checklist-checkbox" onclick="toggleCheck(this)"></div>
+                            <div class="checklist-text">Verify scope of search covers requested scope (Vesting, 30-year lookback)</div>
+                        </li>
+                        <li class="checklist-item">
+                            <div class="checklist-checkbox" onclick="toggleCheck(this)"></div>
+                            <div class="checklist-text">Compare GIS acreage against deed acreage - note variances</div>
+                        </li>
+                        <li class="checklist-item">
+                            <div class="checklist-checkbox" onclick="toggleCheck(this)"></div>
+                            <div class="checklist-text">Verify legal description matches tax card legal description</div>
+                        </li>
+                        <li class="checklist-item">
+                            <div class="checklist-checkbox" onclick="toggleCheck(this)"></div>
+                            <div class="checklist-text">Confirm vesting instrument locates chain to solid root</div>
+                        </li>
+                        <li class="checklist-item">
+                            <div class="checklist-checkbox" onclick="toggleCheck(this)"></div>
+                            <div class="checklist-text">All outsales and "less and except" parcels documented</div>
+                        </li>
+                        <li class="checklist-item">
+                            <div class="checklist-checkbox" onclick="toggleCheck(this)"></div>
+                            <div class="checklist-text">Life estates verified with proof of death (if applicable)</div>
+                        </li>
+                        <li class="checklist-item">
+                            <div class="checklist-checkbox" onclick="toggleCheck(this)"></div>
+                            <div class="checklist-text">All signature pages and recorder stamps verified</div>
+                        </li>
+                        <li class="checklist-item">
+                            <div class="checklist-checkbox" onclick="toggleCheck(this)"></div>
+                            <div class="checklist-text">Split ownership chains include flowchart/breakdown</div>
+                        </li>
+                        <li class="checklist-item">
+                            <div class="checklist-checkbox" onclick="toggleCheck(this)"></div>
+                            <div class="checklist-text">5-year tax history obtained and current</div>
+                        </li>
+                        <li class="checklist-item">
+                            <div class="checklist-checkbox" onclick="toggleCheck(this)"></div>
+                            <div class="checklist-text">Deed plot matches GIS map shape</div>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Reviewer Sign-off</span>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Researcher Name</label>
+                            <input type="text" id="researcherName">
+                        </div>
+                        <div class="form-group">
+                            <label>Research Date</label>
+                            <input type="date" id="researchDate">
+                        </div>
+                        <div class="form-group">
+                            <label>Reviewer Name</label>
+                            <input type="text" id="reviewerName">
+                        </div>
+                        <div class="form-group">
+                            <label>Review Date</label>
+                            <input type="date" id="reviewDate">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Step 6: Deliverables -->
+            <div id="step6" class="step-content hidden">
+                <div class="content-header">
+                    <h1>Deliverables</h1>
+                    <div class="header-actions">
+                        <button class="btn btn-secondary" onclick="prevStep()">← Back</button>
+                    </div>
+                </div>
+                
+                <div class="alert alert-success">
+                    <span>✓</span>
+                    <div>
+                        <strong>Research Complete!</strong> Generate your deliverables below.
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Ownership Summary Report (OSR)</span>
+                    </div>
+                    <div style="padding: 1rem 0;">
+                        <p style="margin-bottom: 1rem; color: var(--gray);">
+                            Standardized Excel format with parcel information, ownership breakdown, 
+                            encumbrances, tax data, and document references.
+                        </p>
+                        <button class="btn btn-copper" onclick="generateOSR()">📊 Generate OSR (Excel)</button>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Chain of Title Runsheet</span>
+                    </div>
+                    <div style="padding: 1rem 0;">
+                        <p style="margin-bottom: 1rem; color: var(--gray);">
+                            Complete chronological listing of all instruments with grantor/grantee, 
+                            recording information, and abstractor notes.
+                        </p>
+                        <button class="btn btn-copper" onclick="generateRunsheet()">📋 Generate Runsheet (Excel)</button>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Title Package Summary</span>
+                    </div>
+                    <div id="packageSummary">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Add Instrument Modal -->
+    <div id="instrumentModal" class="modal-overlay hidden">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Add Instrument</h2>
+                <button class="modal-close" onclick="hideInstrumentModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Recording Number</label>
+                        <input type="text" id="instRecNo" placeholder="e.g., 4387772">
+                    </div>
+                    <div class="form-group">
+                        <label>Book/Page (if applicable)</label>
+                        <input type="text" id="instBookPage" placeholder="e.g., 495/158">
+                    </div>
+                    <div class="form-group">
+                        <label>Instrument Type</label>
+                        <select id="instType">
+                            <option value="WD">Warranty Deed</option>
+                            <option value="SWD">Special Warranty Deed</option>
+                            <option value="QCD">Quitclaim Deed</option>
+                            <option value="MD">Mineral Deed</option>
+                            <option value="PRD">Personal Rep Deed</option>
+                            <option value="WDVL">Warranty Deed Vendor's Lien</option>
+                            <option value="LEASE">Oil & Gas Lease</option>
+                            <option value="ESMT">Easement</option>
+                            <option value="PATENT">Patent</option>
+                            <option value="OTHER">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Instrument Date</label>
+                        <input type="date" id="instDate">
+                    </div>
+                    <div class="form-group">
+                        <label>Recording Date</label>
+                        <input type="date" id="instRecDate">
+                    </div>
+                    <div class="form-group">
+                        <label>Interest Conveyed</label>
+                        <input type="text" id="instInterest" placeholder="e.g., 100%, 1/2, All">
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Grantor</label>
+                        <input type="text" id="instGrantor" placeholder="Full name as shown on instrument">
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Grantee</label>
+                        <input type="text" id="instGrantee" placeholder="Full name as shown on instrument">
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Reservations / Exceptions</label>
+                        <textarea id="instReservations" placeholder="e.g., Reserving 1/2 of minerals..."></textarea>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Notes</label>
+                        <textarea id="instNotes" placeholder="Abstractor notes..."></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="hideInstrumentModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="saveInstrument()">Add Instrument</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ========================================
+        // STATE MANAGEMENT
+        // ========================================
+        let currentStep = 1;
+        let parcelData = {};
+        let instruments = [];
+        let owners = [];
+        let notes = [];
+        
+        // Simulated database of already-researched instruments (for dedupe demo)
+        const instrumentDatabase = {
+            '4387772': { project: 'Eagle Wind', date: '2024-08-15', type: 'WD' },
+            '4416709': { project: 'Prairie Solar', date: '2024-09-22', type: 'LEASE' },
+            '20160063930': { project: 'Sunflower Solar', date: '2024-10-01', type: 'WD' }
+        };
+        
+        // ========================================
+        // NAVIGATION
+        // ========================================
+        function nextStep() {
+            if (currentStep < 6) {
+                document.getElementById(`step${currentStep}`).classList.add('hidden');
+                currentStep++;
+                document.getElementById(`step${currentStep}`).classList.remove('hidden');
+                updateStepIndicators();
+                updateProgress();
+                
+                // Run step-specific logic
+                if (currentStep === 4) calculateOwnership();
+                if (currentStep === 6) generatePackageSummary();
+            }
+        }
+        
+        function prevStep() {
+            if (currentStep > 1) {
+                document.getElementById(`step${currentStep}`).classList.add('hidden');
+                currentStep--;
+                document.getElementById(`step${currentStep}`).classList.remove('hidden');
+                updateStepIndicators();
+            }
+        }
+        
+        function goToStep(step) {
+            document.getElementById(`step${currentStep}`).classList.add('hidden');
+            currentStep = step;
+            document.getElementById(`step${currentStep}`).classList.remove('hidden');
+            updateStepIndicators();
+        }
+        
+        function updateStepIndicators() {
+            document.querySelectorAll('.workflow-step').forEach((el, idx) => {
+                el.classList.remove('active', 'completed');
+                if (idx + 1 === currentStep) {
+                    el.classList.add('active');
+                } else if (idx + 1 < currentStep) {
+                    el.classList.add('completed');
+                }
+            });
+        }
+        
+        function updateProgress() {
+            const progress = Math.round(((currentStep - 1) / 5) * 100);
+            document.getElementById('overallProgress').style.width = `${progress}%`;
+            document.getElementById('progressPercent').textContent = progress;
+        }
+        
+        // ========================================
+        // SAMPLE DATA
+        // ========================================
+        function loadSampleData() {
+            document.getElementById('parcelId').value = 'R0709586';
+            document.getElementById('county').value = 'Weld';
+            document.getElementById('state').value = 'CO';
+            document.getElementById('projectName').value = 'Sunflower Solar';
+            document.getElementById('legalDescription').value = 'Township 7N, Range 67W, Section 1: All';
+            document.getElementById('township').value = '7N';
+            document.getElementById('range').value = '67W';
+            document.getElementById('section').value = '1';
+            document.getElementById('grossAcreage').value = '640';
+            document.getElementById('researchType').value = 'vesting';
+            document.getElementById('estateType').value = 'surface';
+            
+            parcelData = {
+                parcelId: 'R0709586',
+                county: 'Weld',
+                state: 'CO',
+                projectName: 'Sunflower Solar',
+                legalDescription: 'Township 7N, Range 67W, Section 1: All',
+                township: '7N',
+                range: '67W',
+                section: '1',
+                grossAcreage: 640
+            };
+        }
+        
+        // ========================================
+        // INSTRUMENTS
+        // ========================================
+        function showInstrumentModal() {
+            document.getElementById('instrumentModal').classList.remove('hidden');
+        }
+        
+        function hideInstrumentModal() {
+            document.getElementById('instrumentModal').classList.add('hidden');
+            // Clear form
+            ['instRecNo', 'instBookPage', 'instDate', 'instRecDate', 'instGrantor', 
+             'instGrantee', 'instInterest', 'instReservations', 'instNotes'].forEach(id => {
+                document.getElementById(id).value = '';
+            });
+        }
+        
+        function saveInstrument() {
+            const recNo = document.getElementById('instRecNo').value.trim();
+            
+            // Check for dedupe
+            if (instrumentDatabase[recNo]) {
+                const existing = instrumentDatabase[recNo];
+                document.getElementById('dedupeAlert').classList.remove('hidden');
+                document.getElementById('dedupeMessage').innerHTML = `
+                    Recording #${recNo} was already researched on project <strong>${existing.project}</strong> 
+                    on ${existing.date}. No additional research cost!
+                `;
+            }
+            
+            const instrument = {
+                id: Date.now(),
+                recNo: recNo,
+                bookPage: document.getElementById('instBookPage').value,
+                type: document.getElementById('instType').value,
+                typeName: document.getElementById('instType').options[document.getElementById('instType').selectedIndex].text,
+                instDate: document.getElementById('instDate').value,
+                recDate: document.getElementById('instRecDate').value,
+                grantor: document.getElementById('instGrantor').value,
+                grantee: document.getElementById('instGrantee').value,
+                interest: document.getElementById('instInterest').value || '100%',
+                reservations: document.getElementById('instReservations').value,
+                notes: document.getElementById('instNotes').value
+            };
+            
+            instruments.push(instrument);
+            renderInstruments();
+            hideInstrumentModal();
+        }
+        
+        function renderInstruments() {
+            const tbody = document.getElementById('instrumentsTableBody');
+            const emptyState = document.getElementById('instrumentsEmpty');
+            const table = document.getElementById('instrumentsTable');
+            
+            if (instruments.length === 0) {
+                emptyState.classList.remove('hidden');
+                table.classList.add('hidden');
+                return;
+            }
+            
+            emptyState.classList.add('hidden');
+            table.classList.remove('hidden');
+            
+            tbody.innerHTML = instruments.map(inst => `
+                <tr>
+                    <td><strong>${inst.recNo}</strong>${inst.bookPage ? `<br><small>${inst.bookPage}</small>` : ''}</td>
+                    <td><span class="badge badge-review">${inst.typeName}</span></td>
+                    <td>${inst.instDate || '-'}</td>
+                    <td>${inst.grantor}</td>
+                    <td>${inst.grantee}</td>
+                    <td>${inst.interest}</td>
+                    <td>${inst.reservations ? `<small>${inst.reservations.substring(0, 30)}...</small>` : '-'}</td>
+                    <td><button class="btn btn-sm btn-danger" onclick="deleteInstrument(${inst.id})">×</button></td>
+                </tr>
+            `).join('');
+            
+            document.getElementById('instrumentCount').textContent = `${instruments.length} instruments`;
+        }
+        
+        function deleteInstrument(id) {
+            instruments = instruments.filter(i => i.id !== id);
+            renderInstruments();
+        }
+        
+        // ========================================
+        // TAX HISTORY
+        // ========================================
+        function addTaxYear() {
+            const tbody = document.getElementById('taxHistoryTable');
+            const year = new Date().getFullYear() - tbody.children.length;
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td><input type="text" value="${year}" style="width: 80px"></td>
+                <td><input type="text" placeholder="$0.00" style="width: 100px"></td>
+                <td>
+                    <select style="width: 120px">
+                        <option value="paid">Paid</option>
+                        <option value="delinquent">Delinquent</option>
+                        <option value="pending">Pending</option>
+                    </select>
+                </td>
+                <td><button class="btn btn-sm btn-danger" onclick="this.closest('tr').remove()">×</button></td>
+            `;
+            tbody.appendChild(row);
+        }
+        
+        // ========================================
+        // NOTES
+        // ========================================
+        function addNote() {
+            const note = prompt('Enter abstractor note:');
+            if (note) {
+                notes.push({ id: Date.now(), text: note, date: new Date().toLocaleDateString() });
+                renderNotes();
+            }
+        }
+        
+        function renderNotes() {
+            const container = document.getElementById('notesContainer');
+            if (notes.length === 0) {
+                container.innerHTML = `<div class="empty-state" style="padding: 1.5rem;">
+                    <p style="font-size: 0.9rem; color: var(--gray);">No notes yet.</p>
+                </div>`;
+                return;
+            }
+            
+            container.innerHTML = notes.map(n => `
+                <div class="note-item">
+                    <strong>${n.date}:</strong> ${n.text}
+                </div>
+            `).join('');
+        }
+        
+        // ========================================
+        // OWNERSHIP CALCULATION
+        // ========================================
+        function calculateOwnership() {
+            // Simple ownership calculation based on instruments
+            const grossAcres = parseFloat(document.getElementById('grossAcreage').value) || 640;
+            
+            // Find current owner from most recent deed
+            let currentOwner = 'Unknown';
+            let vestingInst = '-';
+            
+            if (instruments.length > 0) {
+                // Sort by date descending
+                const sorted = [...instruments].sort((a, b) => 
+                    new Date(b.recDate || b.instDate) - new Date(a.recDate || a.instDate)
+                );
+                currentOwner = sorted[0].grantee;
+                vestingInst = sorted[0].recNo;
+            }
+            
+            // Check for mineral severances
+            const mineralReservations = instruments.filter(i => 
+                i.reservations && i.reservations.toLowerCase().includes('mineral')
+            );
+            
+            // Update stats
+            document.getElementById('totalOwners').textContent = instruments.length > 0 ? '1' : '0';
+            document.getElementById('surfaceOwners').textContent = instruments.length > 0 ? '1' : '0';
+            document.getElementById('mineralOwners').textContent = mineralReservations.length > 0 ? mineralReservations.length + 1 : (instruments.length > 0 ? '1' : '0');
+            document.getElementById('totalAcres').textContent = grossAcres;
+            
+            // Update surface ownership table
+            const surfaceTable = document.getElementById('surfaceOwnershipTable');
+            if (instruments.length > 0) {
+                surfaceTable.innerHTML = `
+                    <tr>
+                        <td><strong>${currentOwner}</strong></td>
+                        <td>100%</td>
+                        <td>${grossAcres}</td>
+                        <td>${vestingInst}</td>
+                        <td><span class="badge badge-complete">Verified</span></td>
+                    </tr>
+                `;
+            }
+            
+            // Update mineral severances
+            const mineralDiv = document.getElementById('mineralSeverances');
+            if (mineralReservations.length > 0) {
+                mineralDiv.innerHTML = mineralReservations.map(r => `
+                    <div class="alert alert-warning">
+                        <span>⚠️</span>
+                        <div>
+                            <strong>Mineral Reservation in Rec #${r.recNo}</strong><br>
+                            ${r.reservations}
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+        
+        // ========================================
+        // QA/QC
+        // ========================================
+        function toggleCheck(el) {
+            el.classList.toggle('checked');
+            if (el.classList.contains('checked')) {
+                el.innerHTML = '✓';
+            } else {
+                el.innerHTML = '';
+            }
+            el.nextElementSibling.classList.toggle('checked');
+            updateQACount();
+        }
+        
+        function updateQACount() {
+            const checked = document.querySelectorAll('.checklist-checkbox.checked').length;
+            const total = document.querySelectorAll('.checklist-checkbox').length;
+            document.getElementById('qaComplete').textContent = checked;
+            document.getElementById('qaTotal').textContent = total;
+            
+            const badge = document.getElementById('qaBadge');
+            if (checked === total) {
+                badge.className = 'badge badge-complete';
+                badge.textContent = 'Complete';
+            } else {
+                badge.className = 'badge badge-pending';
+                badge.textContent = `${checked}/${total}`;
+            }
+        }
+        
+        // ========================================
+        // DELIVERABLES
+        // ========================================
+        function generatePackageSummary() {
+            const summary = document.getElementById('packageSummary');
+            summary.innerHTML = `
+                <table class="data-table">
+                    <tr>
+                        <td><strong>Parcel ID</strong></td>
+                        <td>${document.getElementById('parcelId').value || '-'}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>County/State</strong></td>
+                        <td>${document.getElementById('county').value || '-'}, ${document.getElementById('state').value || '-'}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Legal Description</strong></td>
+                        <td>${document.getElementById('legalDescription').value || '-'}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Gross Acreage</strong></td>
+                        <td>${document.getElementById('grossAcreage').value || '-'}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Research Type</strong></td>
+                        <td>Vesting Title (30-year lookback)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Instruments Found</strong></td>
+                        <td>${instruments.length}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>QA Status</strong></td>
+                        <td>${document.getElementById('qaBadge').textContent}</td>
+                    </tr>
+                </table>
+            `;
+        }
+        
+        function generateOSR() {
+            // In a real app, this would generate an actual Excel file
+            // For demo, we'll show the data that would be exported
+            const data = {
+                parcelId: document.getElementById('parcelId').value,
+                county: document.getElementById('county').value,
+                state: document.getElementById('state').value,
+                legalDescription: document.getElementById('legalDescription').value,
+                grossAcreage: document.getElementById('grossAcreage').value,
+                currentOwners: instruments.length > 0 ? instruments[instruments.length - 1].grantee : 'Unknown',
+                vestingInstrument: instruments.length > 0 ? instruments[instruments.length - 1].recNo : '-',
+                instruments: instruments
+            };
+            
+            alert(`OSR Generated!\n\nIn production, this would download an Excel file with:\n
+- Parcel: ${data.parcelId}
+- Owner: ${data.currentOwners}
+- ${data.instruments.length} instruments
+- Tax history
+- GIS references
+
+For now, check the browser console for the full data structure.`);
+            
+            console.log('OSR Data:', data);
+        }
+        
+        function generateRunsheet() {
+            if (instruments.length === 0) {
+                alert('No instruments to export. Add instruments in Chain of Title first.');
+                return;
+            }
+            
+            alert(`Runsheet Generated!\n\n${instruments.length} instruments would be exported to Excel:\n\n` +
+                instruments.map(i => `- ${i.recNo}: ${i.typeName} (${i.grantor} → ${i.grantee})`).join('\n'));
+            
+            console.log('Runsheet Data:', instruments);
+        }
+        
+        // ========================================
+        // INIT
+        // ========================================
+        document.querySelectorAll('.workflow-step').forEach(el => {
+            el.addEventListener('click', () => {
+                const step = parseInt(el.dataset.step);
+                goToStep(step);
+            });
+        });
+        
+        // Set today's date for review fields
+        document.getElementById('researchDate').valueAsDate = new Date();
+    </script>
+</body>
+</html>
