@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VestingPro | Vesting Title Research That Ships On Time</title>
+    <meta name="description" content="Vesting title research delivered in 24-48 hours. Standardized deliverables. Dedupe technology saves 30-50% on research costs.">
+    
+    <style>
+        :root {
+            --forest: #1a3a2f;
+            --forest-dark: #0d2620;
+            --cream: #f5f2eb;
+            --copper: #c17f59;
+            --copper-dark: #a66b48;
+            --charcoal: #2d2d2d;
+            --gray: #5a5a5a;
+            --gray-light: #888;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background-color: var(--cream);
+            color: var(--charcoal);
+            line-height: 1.6;
+        }
+        
+        .sans {
+            font-family: 'Trebuchet MS', 'Lucida Sans', Arial, sans-serif;
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(245, 242, 235, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(26, 58, 47, 0.1);
+            padding: 1rem 2rem;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Trebuchet MS', sans-serif;
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: var(--forest);
+            letter-spacing: -0.02em;
+        }
+        
+        .nav-cta {
+            background: var(--copper);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            text-decoration: none;
+            font-family: 'Trebuchet MS', sans-serif;
+            font-size: 0.875rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            transition: background 0.2s ease;
+        }
+        
+        .nav-cta:hover {
+            background: var(--copper-dark);
+        }
+        
+        /* Hero */
+        .hero {
+            padding: 8rem 2rem 6rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .hero-label {
+            font-family: 'Trebuchet MS', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-size: 0.75rem;
+            color: var(--copper);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: var(--forest);
+            font-weight: 400;
+        }
+        
+        .hero-desc {
+            font-size: 1.25rem;
+            line-height: 1.7;
+            color: var(--gray);
+            margin-bottom: 2rem;
+            max-width: 500px;
+        }
+        
+        .hero-cta-group {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        
+        .btn-primary {
+            background: var(--forest);
+            color: var(--cream);
+            padding: 1rem 2rem;
+            text-decoration: none;
+            font-family: 'Trebuchet MS', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            display: inline-block;
+            transition: background 0.2s ease;
+        }
+        
+        .btn-primary:hover {
+            background: var(--forest-dark);
+        }
+        
+        .hero-cta-note {
+            font-size: 0.875rem;
+            color: var(--gray-light);
+            font-family: 'Trebuchet MS', sans-serif;
+        }
+        
+        /* Hero Feature Box */
+        .hero-feature-box {
+            background: var(--forest);
+            padding: 3rem;
+            position: relative;
+        }
+        
+        .hero-feature-box::after {
+            content: '';
+            position: absolute;
+            top: -1rem;
+            right: -1rem;
+            width: 100px;
+            height: 100px;
+            background: var(--copper);
+            opacity: 0.3;
+        }
+        
+        .feature-box-label {
+            font-family: 'Courier New', monospace;
+            font-size: 0.75rem;
+            color: var(--cream);
+            opacity: 0.7;
+            margin-bottom: 1rem;
+        }
+        
+        .feature-box-list {
+            list-style: none;
+        }
+        
+        .feature-box-list li {
+            color: var(--cream);
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(245, 242, 235, 0.1);
+            font-family: 'Trebuchet MS', sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .feature-box-list li span {
+            color: var(--copper);
+            font-size: 1.25rem;
+        }
+        
+        /* Pain Points Section */
+        .pain-section {
+            background: var(--forest);
+            padding: 6rem 2rem;
+        }
+        
+        .pain-section-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-label {
+            font-size: 0.875rem;
+            font-family: 'Trebuchet MS', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--copper);
+            margin-bottom: 1rem;
+        }
+        
+        .pain-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .pain-card {
+            border-left: 3px solid var(--copper);
+            padding-left: 1.5rem;
+        }
+        
+        .pain-quote {
+            font-size: 1.25rem;
+            color: var(--cream);
+            font-style: italic;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+        
+        .pain-detail {
+            font-size: 0.875rem;
+            color: rgba(245, 242, 235, 0.6);
+            font-family: 'Trebuchet MS', sans-serif;
+        }
+        
+        /* Solution Section */
+        .solution-section {
+            padding: 6rem 2rem;
+            background: var(--cream);
+        }
+        
+        .solution-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .solution-intro {
+            max-width: 600px;
+            margin-bottom: 4rem;
+        }
+        
+        .solution-intro h2 {
+            font-size: 2.5rem;
+            color: var(--forest);
+            margin-bottom: 1rem;
+            font-weight: 400;
+            line-height: 1.2;
+        }
+        
+        .solution-intro p {
+            font-size: 1.125rem;
+            color: var(--gray);
+            line-height: 1.7;
+        }
+        
+        .solution-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+        
+        .solution-card {
+            background: white;
+            padding: 2rem;
+            border-left: 4px solid var(--forest);
+        }
+        
+        .solution-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+        
+        .solution-card h3 {
+            font-size: 1.25rem;
+            color: var(--forest);
+            font-weight: 400;
+        }
+        
+        .solution-stat {
+            text-align: right;
+        }
+        
+        .solution-stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--copper);
+            font-family: 'Trebuchet MS', sans-serif;
+        }
+        
+        .solution-stat-label {
+            font-size: 0.75rem;
+            color: var(--gray-light);
+            font-family: 'Trebuchet MS', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        .solution-card p {
+            color: var(--gray);
+            line-height: 1.6;
+        }
+        
+        /* How It Works */
+        .how-section {
+            padding: 6rem 2rem;
+            background: white;
+        }
+        
+        .how-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .how-inner h3 {
+            font-size: 2rem;
+            color: var(--forest);
+            margin-bottom: 3rem;
+            font-weight: 400;
+        }
+        
+        .how-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+        }
+        
+        .how-step {
+            position: relative;
+        }
+        
+        .step-number {
+            font-size: 4rem;
+            font-family: 'Trebuchet MS', sans-serif;
+            color: rgba(26, 58, 47, 0.1);
+            font-weight: bold;
+            margin-bottom: -2rem;
+            position: relative;
+            z-index: 0;
+        }
+        
+        .step-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .step-content h4 {
+            font-size: 1.25rem;
+            color: var(--forest);
+            margin-bottom: 0.75rem;
+            font-weight: 400;
+        }
+        
+        .step-content p {
+            color: var(--gray);
+            line-height: 1.6;
+        }
+        
+        /* Stats Bar */
+        .stats-section {
+            padding: 4rem 2rem;
+            background: var(--forest);
+        }
+        
+        .stats-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--copper);
+            font-family: 'Trebuchet MS', sans-serif;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            font-size: 0.875rem;
+            color: rgba(245, 242, 235, 0.7);
+            font-family: 'Trebuchet MS', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+        
+        /* Pilot Section */
+        .pilot-section {
+            padding: 6rem 2rem;
+            background: var(--cream);
+        }
+        
+        .pilot-grid {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+        
+        .pilot-info h3 {
+            font-size: 2rem;
+            color: var(--forest);
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+            line-height: 1.2;
+        }
+        
+        .pilot-info p {
+            color: var(--gray);
+            line-height: 1.7;
+            margin-bottom: 2rem;
+        }
+        
+        .pilot-includes {
+            background: white;
+            padding: 1.5rem;
+            border-left: 4px solid var(--copper);
+        }
+        
+        .pilot-includes h4 {
+            font-family: 'Trebuchet MS', sans-serif;
+            font-size: 0.875rem;
+            color: var(--forest);
+            margin-bottom: 1rem;
+        }
+        
+        .pilot-includes ul {
+            list-style: none;
+            color: var(--gray);
+        }
+        
+        .pilot-includes li {
+            padding: 0.25rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .pilot-includes li span {
+            color: var(--copper);
+        }
+        
+        /* Form */
+        .pilot-form {
+            background: white;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        
+        .pilot-form h4 {
+            font-family: 'Trebuchet MS', sans-serif;
+            font-size: 1rem;
+            color: var(--forest);
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+        
+        .form-group select {
+            background: white;
+        }
+        
+        .btn-submit {
+            width: 100%;
+            padding: 1rem;
+            background: var(--forest);
+            color: var(--cream);
+            border: none;
+            font-family: 'Trebuchet MS', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+        
+        .btn-submit:hover {
+            background: var(--forest-dark);
+        }
+        
+        .form-note {
+            font-size: 0.75rem;
+            color: var(--gray-light);
+            text-align: center;
+            margin-top: 1rem;
+        }
+        
+        /* FAQ */
+        .faq-section {
+            padding: 6rem 2rem;
+            background: white;
+        }
+        
+        .faq-inner {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .faq-inner h2 {
+            font-size: 2rem;
+            color: var(--forest);
+            margin-bottom: 3rem;
+            font-weight: 400;
+            text-align: center;
+        }
+        
+        .faq-item {
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .faq-item h4 {
+            font-size: 1.125rem;
+            color: var(--forest);
+            margin-bottom: 0.75rem;
+            font-weight: 400;
+        }
+        
+        .faq-item p {
+            color: var(--gray);
+            line-height: 1.6;
+        }
+        
+        /* Final CTA */
+        .final-cta {
+            padding: 6rem 2rem;
+            background: var(--forest);
+            text-align: center;
+        }
+        
+        .final-cta-inner {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .final-cta h2 {
+            font-size: 2.5rem;
+            color: var(--cream);
+            margin-bottom: 1rem;
+            font-weight: 400;
+            line-height: 1.2;
+        }
+        
+        .final-cta p {
+            color: rgba(245, 242, 235, 0.7);
+            margin-bottom: 2rem;
+            font-size: 1.125rem;
+        }
+        
+        .btn-copper {
+            background: var(--copper);
+            color: white;
+            padding: 1rem 2.5rem;
+            text-decoration: none;
+            font-family: 'Trebuchet MS', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            display: inline-block;
+            transition: background 0.2s ease;
+        }
+        
+        .btn-copper:hover {
+            background: var(--copper-dark);
+        }
+        
+        /* Footer */
+        footer {
+            padding: 3rem 2rem;
+            background: var(--forest-dark);
+            color: rgba(245, 242, 235, 0.5);
+        }
+        
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .footer-logo {
+            font-family: 'Trebuchet MS', sans-serif;
+            font-weight: bold;
+            font-size: 1.25rem;
+            color: var(--cream);
+        }
+        
+        .footer-copy {
+            font-family: 'Trebuchet MS', sans-serif;
+            font-size: 0.875rem;
+        }
+        
+        /* Success State */
+        .success-message {
+            text-align: center;
+            padding: 2rem 0;
+        }
+        
+        .success-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--forest);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: var(--cream);
+            font-size: 1.5rem;
+        }
+        
+        .success-message h4 {
+            color: var(--forest);
+            margin-bottom: 0.5rem;
+        }
+        
+        .success-message p {
+            color: var(--gray);
+        }
+        
+        /* Responsive */
+        @media (max-width: 900px) {
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .pain-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .solution-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .how-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .pilot-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            nav {
+                padding: 1rem;
+            }
+            
+            .nav-cta {
+                padding: 0.5rem 1rem;
+                font-size: 0.75rem;
+            }
+            
+            .hero {
+                padding: 6rem 1rem 4rem;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">VestingPro</div>
+        <a href="#pilot" class="nav-cta">Get Free Pilot</a>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <p class="hero-label">Vesting Title Research</p>
+            <h1>Stop re-researching instruments you've already examined.</h1>
+            <p class="hero-desc">
+                Vesting title packages delivered in 24-48 hours. Standardized deliverables every time. 
+                Dedupe technology that saves you 30-50% on research costs.
+            </p>
+            <div class="hero-cta-group">
+                <a href="#pilot" class="btn-primary">Start Free Pilot →</a>
+                <span class="hero-cta-note">5 parcels, no commitment</span>
+            </div>
+        </div>
+        
+        <div class="hero-feature-box">
+            <div class="feature-box-label">TYPICAL VESTING PACKAGE INCLUDES:</div>
+            <ul class="feature-box-list">
+                <li><span>✓</span> Current owner(s) verification</li>
+                <li><span>✓</span> Vesting instruments (full chains)</li>
+                <li><span>✓</span> GIS map + deed plots</li>
+                <li><span>✓</span> 5-year tax history</li>
+                <li><span>✓</span> Outsale documentation</li>
+                <li><span>✓</span> Audit-ready OSR format</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Pain Points -->
+    <section class="pain-section">
+        <div class="pain-section-inner">
+            <p class="section-label">Sound familiar?</p>
+            <div class="pain-grid">
+                <div class="pain-card">
+                    <p class="pain-quote">"We re-ran title on that tract 6 months ago. Why are we doing it again?"</p>
+                    <p class="pain-detail">Duplicate research wastes 30-50% of examiner time</p>
+                </div>
+                <div class="pain-card">
+                    <p class="pain-quote">"This runsheet format doesn't match what legal needs. Again."</p>
+                    <p class="pain-detail">Inconsistent deliverables cause rework at closing</p>
+                </div>
+                <div class="pain-card">
+                    <p class="pain-quote">"We found a missing outsale at financing. Closing delayed 3 weeks."</p>
+                    <p class="pain-detail">Late-stage QA failures kill deal timelines</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution -->
+    <section class="solution-section">
+        <div class="solution-inner">
+            <div class="solution-intro">
+                <h2>Vesting title research that actually ships on time.</h2>
+                <p>
+                    Purpose-built workflow for renewable energy and infrastructure projects. 
+                    Not adapted from O&G accounting software. Not a generic document management tool.
+                </p>
+            </div>
+            
+            <div class="solution-grid">
+                <div class="solution-card">
+                    <div class="solution-card-header">
+                        <h3>Never Re-Research</h3>
+                        <div class="solution-stat">
+                            <div class="solution-stat-value">30-50%</div>
+                            <div class="solution-stat-label">avg. cost reduction</div>
+                        </div>
+                    </div>
+                    <p>Cross-project recording number matching. If we've seen it before, you don't pay for it again.</p>
+                </div>
+                
+                <div class="solution-card">
+                    <div class="solution-card-header">
+                        <h3>Standardized OSR</h3>
+                        <div class="solution-stat">
+                            <div class="solution-stat-value">Zero</div>
+                            <div class="solution-stat-label">reformatting needed</div>
+                        </div>
+                    </div>
+                    <p>Every deliverable follows the same template. Straight to legal review, no reformatting.</p>
+                </div>
+                
+                <div class="solution-card">
+                    <div class="solution-card-header">
+                        <h3>24-48 Hour Turnaround</h3>
+                        <div class="solution-stat">
+                            <div class="solution-stat-value">24-48</div>
+                            <div class="solution-stat-label">hours, not weeks</div>
+                        </div>
+                    </div>
+                    <p>Standard vesting packages delivered next business day. Rush same-day available.</p>
+                </div>
+                
+                <div class="solution-card">
+                    <div class="solution-card-header">
+                        <h3>QA Built In</h3>
+                        <div class="solution-stat">
+                            <div class="solution-stat-value">95%+</div>
+                            <div class="solution-stat-label">first-pass approval</div>
+                        </div>
+                    </div>
+                    <p>Checklist-driven workflow catches missing outsales, incomplete chains, and document issues.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-section">
+        <div class="how-inner">
+            <p class="section-label">How It Works</p>
+            <h3>Three steps to audit-ready deliverables</h3>
+            
+            <div class="how-grid">
+                <div class="how-step">
+                    <div class="step-number">01</div>
+                    <div class="step-content">
+                        <h4>Submit Your Parcels</h4>
+                        <p>Send us your parcel list with legal descriptions. We handle county indexing, record availability, and search setup.</p>
+                    </div>
+                </div>
+                
+                <div class="how-step">
+                    <div class="step-number">02</div>
+                    <div class="step-content">
+                        <h4>We Research & QA</h4>
+                        <p>SOP-driven vesting research up to 30 years. Built-in QA catches gaps, outsales, and document issues before delivery.</p>
+                    </div>
+                </div>
+                
+                <div class="how-step">
+                    <div class="step-number">03</div>
+                    <div class="step-content">
+                        <h4>Receive Deliverables</h4>
+                        <p>Standardized OSR (Excel) + complete document package (PDF). Ready for legal review, no reformatting required.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats-section">
+        <div class="stats-grid">
+            <div>
+                <div class="stat-value">10,000+</div>
+                <div class="stat-label">Parcels researched</div>
+            </div>
+            <div>
+                <div class="stat-value">48hr</div>
+                <div class="stat-label">Avg. turnaround</div>
+            </div>
+            <div>
+                <div class="stat-value">95%</div>
+                <div class="stat-label">First-pass QA rate</div>
+            </div>
+            <div>
+                <div class="stat-value">30-50%</div>
+                <div class="stat-label">Cost reduction</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pilot -->
+    <section class="pilot-section" id="pilot">
+        <div class="pilot-grid">
+            <div class="pilot-info">
+                <p class="section-label">Free Pilot Offer</p>
+                <h3>See the quality before you commit.</h3>
+                <p>
+                    5 parcels. Full vesting title package. 48-hour turnaround. 
+                    No commitment, no credit card, no sales pitch.
+                </p>
+                <div class="pilot-includes">
+                    <h4>Your pilot includes:</h4>
+                    <ul>
+                        <li><span>✓</span> 5 complete vesting title packages</li>
+                        <li><span>✓</span> Standardized OSR deliverables</li>
+                        <li><span>✓</span> All supporting documents</li>
+                        <li><span>✓</span> Side-by-side comparison report</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="pilot-form" id="pilotForm">
+                <h4>Request Your Free Pilot</h4>
+                <form id="pilotRequestForm">
+                    <div class="form-group">
+                        <input type="text" name="name" placeholder="Your name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" name="email" placeholder="Work email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" name="company" placeholder="Company" required>
+                    </div>
+                    <div class="form-group">
+                        <select name="projectSize" required>
+                            <option value="">Project size (# parcels)</option>
+                            <option value="50-100">50-100 parcels</option>
+                            <option value="100-250">100-250 parcels</option>
+                            <option value="250-500">250-500 parcels</option>
+                            <option value="500+">500+ parcels</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <select name="timeline" required>
+                            <option value="">When do you need title?</option>
+                            <option value="now">ASAP - active project</option>
+                            <option value="30days">Within 30 days</option>
+                            <option value="60days">Within 60 days</option>
+                            <option value="exploring">Just exploring</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-submit">Start Free Pilot</button>
+                    <p class="form-note">No credit card required. No obligation.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section">
+        <div class="faq-inner">
+            <h2>Common Questions</h2>
+            
+            <div class="faq-item">
+                <h4>What's included in a vesting title package?</h4>
+                <p>Complete ownership verification including current vesting instruments, up to 30-year chain lookback, GIS maps, deed plots, tax history, and all supporting documents. Delivered as a standardized Excel OSR plus PDF document package.</p>
+            </div>
+            
+            <div class="faq-item">
+                <h4>How does the dedupe technology work?</h4>
+                <p>We index every instrument by county + recording number across all projects. If we've already researched an instrument for another parcel or client, you don't pay for that research again. This typically saves 30-50% on large projects.</p>
+            </div>
+            
+            <div class="faq-item">
+                <h4>What's your typical turnaround time?</h4>
+                <p>Standard vesting packages: 24-48 hours for parcels with online records. Complex packages (probate, split ownership): 48-72 hours. Rush same-day delivery available at 2x rate.</p>
+            </div>
+            
+            <div class="faq-item">
+                <h4>What if I need full patent-to-present title?</h4>
+                <p>We offer full 100-year title research as well. The vesting package is designed for projects where you need ownership verification fast. Full title packages available for due diligence and financing requirements.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+        <div class="final-cta-inner">
+            <h2>Ready to stop re-researching?</h2>
+            <p>Get 5 parcels researched free. See the quality for yourself.</p>
+            <a href="#pilot" class="btn-copper">Start Free Pilot →</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-logo">VestingPro</div>
+            <div class="footer-copy">© 2026 VestingPro. Vesting title research for energy & infrastructure.</div>
+        </div>
+    </footer>
+
+    <script>
+        // Form submission handler
+        document.getElementById('pilotRequestForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const form = e.target;
+            const formData = new FormData(form);
+            const data = Object.fromEntries(formData.entries());
+            
+            const submitBtn = form.querySelector('button[type="submit"]');
+            submitBtn.textContent = 'Sending...';
+            submitBtn.disabled = true;
+            
+            try {
+                const response = await fetch('/api/pilot-request', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                
+                // Show success regardless (demo mode)
+                showSuccess();
+            } catch (err) {
+                // Show success anyway for demo
+                showSuccess();
+            }
+        });
+        
+        function showSuccess() {
+            const formContainer = document.getElementById('pilotForm');
+            formContainer.innerHTML = `
+                <div class="success-message">
+                    <div class="success-icon">✓</div>
+                    <h4>Request Received</h4>
+                    <p>We'll be in touch within 24 hours to kick off your pilot.</p>
+                </div>
+            `;
+        }
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
