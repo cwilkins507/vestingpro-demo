@@ -922,6 +922,11 @@
             color: var(--copper-bright);
         }
 
+        .blurred {
+            filter: blur(4px);
+            user-select: none;
+        }
+
         /* ==================== PILOT SECTION ==================== */
         .pilot-section {
             padding: 7rem 2rem;
@@ -1820,32 +1825,32 @@
                     <tbody>
                         <tr>
                             <td>12-34-560-001</td>
-                            <td>Clearwater Wind LLC</td>
-                            <td>WD-2024-04521</td>
+                            <td class="blurred">Clearwater Wind LLC</td>
+                            <td class="blurred">WD-2024-04521</td>
                             <td><span class="preview-badge badge-complete">Complete</span></td>
                         </tr>
                         <tr>
                             <td>12-34-560-002</td>
-                            <td>Johnson Family Trust</td>
-                            <td>QC-2023-11892</td>
+                            <td class="blurred">Johnson Family Trust</td>
+                            <td class="blurred">QC-2023-11892</td>
                             <td><span class="preview-badge badge-complete">Complete</span></td>
                         </tr>
                         <tr>
                             <td>12-34-560-003</td>
-                            <td>Mesa Solar Partners</td>
-                            <td>WD-2022-08744</td>
+                            <td class="blurred">Mesa Solar Partners</td>
+                            <td class="blurred">WD-2022-08744</td>
                             <td><span class="preview-badge badge-review">In Review</span></td>
                         </tr>
                         <tr>
                             <td>12-34-560-004</td>
-                            <td>R. Thompson et al.</td>
-                            <td>CD-2024-02155</td>
+                            <td class="blurred">R. Thompson et al.</td>
+                            <td class="blurred">CD-2024-02155</td>
                             <td><span class="preview-badge badge-complete">Complete</span></td>
                         </tr>
                         <tr>
                             <td>12-34-560-005</td>
-                            <td>Weld County</td>
-                            <td>TD-2023-06233</td>
+                            <td class="blurred">Weld County</td>
+                            <td class="blurred">TD-2023-06233</td>
                             <td><span class="preview-badge badge-complete">Complete</span></td>
                         </tr>
                     </tbody>
@@ -1901,10 +1906,10 @@
                     <div class="form-group">
                         <select name="projectSize" required>
                             <option value="">Project size (# parcels)</option>
-                            <option value="50-100">50-100 parcels</option>
-                            <option value="100-250">100-250 parcels</option>
-                            <option value="250-500">250-500 parcels</option>
-                            <option value="500+">500+ parcels</option>
+                            <option value="1-10">1-10 parcels</option>
+                            <option value="10-25">10-25 parcels</option>
+                            <option value="25-50">25-50 parcels</option>
+                            <option value="50+">50+ parcels</option>
                         </select>
                     </div>
                     <div class="form-group">
